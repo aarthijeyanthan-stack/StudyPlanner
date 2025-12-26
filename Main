@@ -1,1 +1,97 @@
+import java.time.LocalDate;
+import java.util.Scanner;
 
+public class Main {
+    static Task[] tasks = new Task[100]; //in my programming class we are told to create an array of a huge size if we do not know array size initially
+    static int taskCount = 0;
+    Scanner keyboard = new Scanner(System.in);
+    
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\nSmart Study Planner");
+            System.out.println("1. Add task");
+            System.out.println("2. View tasks");
+            System.out.println("3. Mark task as done");
+            System.out.println("4. Exit");
+            System.out.print("Choose an option: ");
+
+            int choice = keyboard.nextInt();
+            keyboard.nextLine(); 
+
+            switch (choice) {
+                case 1:
+                    addTask();
+                    break;
+                case 2:
+                    viewTasks();
+                    break;
+                case 3:
+                    markTaskDone();
+                    break;
+                case 4:
+                    System.out.println("Good luck with your studies!");
+                    return;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+
+    public static void addTask() {
+        if (taskCount >= tasks.length) {
+            System.out.println("Task limit reached!");
+            return;
+        }
+
+        System.out.print("Task name: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Deadline (YYYY-MM-DD): ");
+        //something new I learned outside of programming class
+        LocalDate deadline = LocalDate.parse(scanner.nextLine());
+
+        tasks[taskCount++] = new Task(name, deadline);
+        System.out.println("Task added.");
+    }
+
+    public static void viewTasks() {
+        sortTasksByDeadline();
+
+        if (taskCount == 0) {
+            System.out.println("No tasks yet.");
+            return;
+        }
+
+        for (int i = 0; i < taskCount; i++) {
+            System.out.println((i + 1) + ". " + tasks[i]);
+        }
+    }
+
+    public static void markTaskDone() {
+        viewTasks();
+        if (taskCount == 0) return;
+
+        System.out.print("Enter task number to mark as done: ");
+        int index = scanner.nextInt() - 1;
+
+        if (index >= 0 && index < taskCount) {
+            tasks[index].completed = true;
+            System.out.println("Task marked as completed.");
+        } else {
+            System.out.println("Invalid task number.");
+        }
+    }
+
+   
+    public static void sortTasksByDeadline() {
+        for (int i = 0; i < taskCount - 1; i++) {
+            for (int j = i + 1; j < taskCount; j++) {
+                if (tasks[i].deadline.isAfter(tasks[j].deadline)) {
+                    Task temp = tasks[i];
+                    tasks[i] = tasks[j];
+                    tasks[j] = temp;
+                }
+            }
+        }
+    }
+}
