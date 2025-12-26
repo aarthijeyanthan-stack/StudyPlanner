@@ -1,0 +1,21 @@
+import java.time.LocalDate;
+
+public class Task {
+    String name;
+    LocalDate deadline;
+    boolean completed;
+
+    Task(String name, LocalDate deadline) {
+        this.name = name;
+        this.deadline = deadline;
+        this.completed = false;
+    }
+
+    public String toString() {
+        if (completed) {
+            return "[✓] " + name + " | Due: " + deadline;
+        } else {
+            return "[ ] " + name + " | Due: " + deadline;
+        }
+    }
+}
